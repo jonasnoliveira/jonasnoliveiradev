@@ -21,7 +21,7 @@ const Contact = () => {
           <div className="flex items-center">
             <FaLinkedin className="text-2xl mr-4 text-primary" />
             <a
-              href="https://www.linkedin.com/in/jonas-n-oliveira"
+              href="https://www.linkedin.com/in/jonasdev/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-lg hover:underline"

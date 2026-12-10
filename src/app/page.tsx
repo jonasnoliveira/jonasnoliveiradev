@@ -5,6 +5,7 @@ import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Technologies from "@/components/Technologies";
+import Projects from "@/components/Projects";
 import ContactUs from "@/components/ContactUs";
 import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 
@@ -12,7 +13,7 @@ const Home = () => {
   return (
     <div>
       <Head>
-        <title>Jonas Oliveira - Desenvolvedor FullStack</title>
+        <title>Jonas Oliveira - Engenheiro de Software Full Stack</title>
         <meta name="description" content="Portfólio de Jonas Oliveira" />
       </Head>
       <Header />
@@ -20,6 +21,7 @@ const Home = () => {
         <Hero />
         <About />
         <Experience />
+        <Projects />
         <Technologies />
         <ContactUs />
       </main>

@@ -18,7 +18,7 @@ const Footer = () => {
 
         <div className="flex gap-6">
           <a
-            href="https://www.linkedin.com/in/jonas-n-oliveira/"
+            href="https://www.linkedin.com/in/jonasdev/"
             target="_blank"
             rel="noopener noreferrer"
             className="p-3 bg-base-100 rounded-full hover:bg-primary hover:text-white transition-all shadow-md hover:-translate-y-1"
@@ -27,7 +27,7 @@ const Footer = () => {
             <FaLinkedin size={20} />
           </a>
           <a
-            href="https://github.com/jonas-oliveira"
+            href="https://github.com/jonasnoliveira"
             target="_blank"
             rel="noopener noreferrer"
             className="p-3 bg-base-100 rounded-full hover:bg-primary hover:text-white transition-all shadow-md hover:-translate-y-1"

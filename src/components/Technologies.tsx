@@ -10,7 +10,6 @@ import {
   SiPostgresql,
   SiJira,
   SiGithub,
-  SiGitlab,
   SiTypeorm,
   SiSharp,
   SiRedux,
@@ -18,7 +17,17 @@ import {
   SiMui,
   SiExpo,
   SiFastapi,
-  SiTensorflow,
+  SiRedis,
+  SiKubernetes,
+  SiPrisma,
+  SiShadcnui,
+  SiVitest,
+  SiRabbitmq,
+  SiLinux,
+  SiGithubactions,
+  SiMongodb,
+  SiClaude,
+  SiGrafana,
   SiNestjs,
   SiExpress,
   SiJest
@@ -44,6 +53,8 @@ const Technologies = () => {
         { name: 'FastAPI', icon: <SiFastapi className="text-teal-500 text-4xl" /> },
         { name: 'Azure', icon: <VscAzure className="text-blue-500 text-4xl" /> },
         { name: 'Docker', icon: <FaDocker className="text-blue-400 text-4xl" /> },
+        { name: 'Kubernetes', icon: <SiKubernetes className="text-blue-500 text-4xl" /> },
+        { name: 'Linux', icon: <SiLinux className="text-yellow-400 text-4xl" /> },
       ]
     },
     {
@@ -56,23 +67,35 @@ const Technologies = () => {
         { name: 'React Native', icon: <SiExpo className="text-white text-4xl" /> },
         { name: 'Redux', icon: <SiRedux className="text-purple-500 text-4xl" /> },
         { name: 'Tailwind', icon: <SiTailwindcss className="text-cyan-400 text-4xl" /> },
+        { name: 'shadcn/ui', icon: <SiShadcnui className="text-white text-4xl" /> },
         { name: 'MUI', icon: <SiMui className="text-blue-500 text-4xl" /> },
       ]
     },
     {
       title: t.technologies.categories.database,
       techs: [
+        { name: 'SQL Server', icon: <DiMsqlServer className="text-red-600 text-4xl" /> },
         { name: 'PostgreSQL', icon: <SiPostgresql className="text-blue-700 text-4xl" /> },
         { name: 'MySQL', icon: <SiMysql className="text-blue-600 text-4xl" /> },
-        { name: 'SQL Server', icon: <DiMsqlServer className="text-red-600 text-4xl" /> },
+        { name: 'MongoDB', icon: <SiMongodb className="text-green-600 text-4xl" /> },
+        { name: 'Redis', icon: <SiRedis className="text-red-500 text-4xl" /> },
+        { name: 'RabbitMQ', icon: <SiRabbitmq className="text-orange-500 text-4xl" /> },
+        { name: 'Prisma', icon: <SiPrisma className="text-white text-4xl" /> },
         { name: 'TypeORM', icon: <SiTypeorm className="text-orange-500 text-4xl" /> },
+      ]
+    },
+    {
+      title: t.technologies.categories.quality,
+      techs: [
+        { name: 'Jest', icon: <SiJest className="text-red-700 text-4xl" /> },
+        { name: 'Vitest', icon: <SiVitest className="text-yellow-500 text-4xl" /> },
+        { name: 'GitHub Actions', icon: <SiGithubactions className="text-blue-500 text-4xl" /> },
+        { name: 'CI/CD', icon: <VscCircuitBoard className="text-blue-500 text-4xl" /> },
+        { name: 'Grafana', icon: <SiGrafana className="text-orange-500 text-4xl" /> },
         { name: 'Git', icon: <FaGit className="text-orange-500 text-4xl" /> },
         { name: 'GitHub', icon: <SiGithub className="text-white text-4xl" /> },
-        { name: 'GitLab', icon: <SiGitlab className="text-orange-500 text-4xl" /> },
-        { name: 'CI/CD', icon: <VscCircuitBoard className="text-blue-500 text-4xl" /> },
-        { name: 'Jest', icon: <SiJest className="text-red-700 text-4xl" /> },
         { name: 'Jira', icon: <SiJira className="text-blue-500 text-4xl" /> },
-        { name: 'TensorFlow', icon: <SiTensorflow className="text-orange-400 text-4xl" /> },
+        { name: 'Claude Code / MCP', icon: <SiClaude className="text-orange-400 text-4xl" /> },
       ]
     }
   ];

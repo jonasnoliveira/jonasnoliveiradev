@@ -8,6 +8,7 @@ type Translations = {
     header: {
         about: string;
         experience: string;
+        projects: string;
         technologies: string;
         contact: string;
     };
@@ -33,6 +34,18 @@ type Translations = {
             description: string;
             period: string;
             location: string;
+            highlights?: string[];
+        }[];
+    };
+    projects: {
+        title: string;
+        subtitle: string;
+        items: {
+            name: string;
+            tag: string;
+            description: string;
+            impact: string[];
+            stack: string[];
         }[];
     };
     technologies: {
@@ -42,6 +55,7 @@ type Translations = {
             backend: string;
             frontend: string;
             database: string;
+            quality: string;
         };
     };
     contact: {
@@ -124,60 +138,101 @@ const translations: Record<Language, Translations> = {
         header: {
             about: "Sobre",
             experience: "Experiência",
+            projects: "Projetos",
             technologies: "Tecnologias",
             contact: "Contato",
         },
         hero: {
             greeting: "Olá, eu sou Jonas Oliveira",
-            role: "Desenvolvedor Full Stack",
-            description: "Desenvolvedor Full Stack apaixonado por tecnologia, inovação e arquitetura de software de alta performance.",
+            role: "Engenheiro de Software Full Stack",
+            description: "Engenheiro de Software Full Stack. Crio sistemas que cortam custo, aceleram processos e dão visibilidade ao negócio, de APIs e dados a interfaces web e mobile, com IA aplicada.",
             cta: "Saber mais",
         },
         about: {
             title: "Sobre mim",
-            p1: <>Sou um <span className="text-primary font-semibold">Desenvolvedor Full Stack</span> apaixonado por inovação. Minha experiência inclui o desenvolvimento <strong>end-to-end</strong> de sistemas web e mobile, arquitetura de software, DevOps & Cloud, além de práticas avançadas de engenharia de software para garantir qualidade, eficiência e escalabilidade.</>,
-            p2: <>Ao longo da minha carreira, trabalhei em projetos de alta complexidade, implementando metodologias ágeis (Scrum, Kanban) e práticas como <strong>Clean Code, TDD e Design Patterns</strong>. Minha abordagem combina back-end, front-end, banco de dados e infraestrutura em nuvem, garantindo soluções robustas e de alto desempenho.</>,
-            p3: "Mais do que apenas escrever linhas de código, busco criar experiências digitais que façam a diferença.",
+            p1: <>Sou <span className="text-primary font-semibold">Engenheiro de Software Full Stack</span> com mais de 5 anos de experiência. No Grupo Minas Verde (concessionária John Deere, 9 empresas e ~650 colaboradores), estruturei do zero as áreas de desenvolvimento e de dados, <strong>reduzi em cerca de 84% o custo de infraestrutura</strong> e entreguei as plataformas de processos e de BI usadas pela diretoria.</>,
+            p2: <>Trabalho de ponta a ponta com <strong>TypeScript, Node.js, NestJS, Next.js, React, Angular, React Native, .NET e Python</strong>, bancos SQL Server e PostgreSQL, Docker, Kubernetes, Azure e CI/CD. Também aplico IA em produto (agentes, function calling) e uso desenvolvimento assistido por IA no dia a dia (Claude Code, Cursor e MCP).</>,
+            p3: "Gosto de trabalhar perto das áreas de negócio: entender o problema, desenhar a arquitetura e entregar algo que mude a rotina das pessoas.",
         },
         experience: {
             title: "Minha Jornada",
-            subtitle: "Uma trajetória focada em entregar valor através da tecnologia e inovação.",
-            present: "O momento",
+            subtitle: "Resultados entregues em sistemas reais, do levantamento de requisitos à produção.",
+            present: "Atual",
             items: [
                 {
-                    role: "Analista Full Stack",
+                    role: "Engenheiro de Software Full Stack",
                     company: "Minas Verde John Deere",
-                    description: "Responsável por todo o ciclo de desenvolvimento de software, desde a concepção até a implantação e manutenção.",
-                    period: "Dez 2024 - O momento",
+                    description: "Concessionária John Deere e grupo com 9 empresas, 48 filiais e ~650 colaboradores. Estruturei do zero as áreas de desenvolvimento e de dados e atendo comercial, financeiro, controladoria, RH, compras, projetos e processos.",
+                    period: "Dez 2024 - Atual",
                     location: "Lavras, Minas Gerais, Brasil",
+                    highlights: [
+                        "ORION: responsável técnico pela plataforma de processos do grupo; ~5 mil solicitações por mês de semanas para horas e 22 integrações com o ERP Protheus.",
+                        "Minerva e Data Hub: plataforma de dados e BI feita sozinho, em produção nas 9 empresas, com assistente de IA apresentado à diretoria.",
+                        "Argos CRM: BI, integrações e DevOps do CRM web e mobile (offline) usado por 150+ vendedores; crédito de dias para horas.",
+                        "Infraestrutura: levei os sistemas para a Azure, implantei CI/CD (deploy de ~16 para 2–3 min) e migrei para servidores Linux, cortando ~84% do custo.",
+                    ],
                 },
                 {
                     role: "Desenvolvedor Full Stack",
                     company: "Uai Code",
-                    description: "Desenvolvimento e manutenção de sistemas web e mobile, incluindo ERPs e plataformas de transporte.",
+                    description: "Sistemas web e mobile para clientes com .NET (C#), Angular, Node.js, TypeScript e React: o ERP Gestor Uai (financeiro, estoque e notas fiscais) e a plataforma de transporte e entregas Uai Drive. CI/CD e deploys em Azure e Docker.",
                     period: "Out 2023 - Jan 2025",
                     location: "Minas Gerais, Brasil (Remoto)",
                 },
                 {
                     role: "Desenvolvedor Web",
-                    company: "RAVANEDA CONSULTORIA E TECNOLOGIA LTDA",
-                    description: "Desenvolvimento Full Stack com Angular e Node.js. Implementação de APIs robustas e interfaces performáticas.",
+                    company: "Ravaneda Consultoria e Tecnologia",
+                    description: "Desenvolvimento full stack com .NET e Angular (e Node.js, TypeORM e PostgreSQL): APIs REST seguras e interfaces de alto desempenho, em time ágil (Scrum e Kanban).",
                     period: "Jun 2023 - Fev 2024",
                     location: "Curitiba, Paraná, Brasil (Remoto)",
                 },
                 {
                     role: "Desenvolvedor Full Stack",
                     company: "Obra Prima",
-                    description: "Responsável pelo ciclo de desenvolvimento de projetos web, manutenção de portal do cliente e APIs.",
+                    description: "Portal do cliente e APIs em .NET (ASP.NET MVC, C# e SQL Server): novas funcionalidades, correções e otimizações, em time ágil.",
                     period: "Mai 2022 - Nov 2022",
                     location: "Curitiba, Paraná, Brasil (Remoto)",
                 },
                 {
                     role: "Desenvolvedor Full Stack",
                     company: "TI Moderna",
-                    description: "Atuação como Desenvolvedor Web e Testador de Sistemas em diversos projetos de TI moderna.",
+                    description: "Desenvolvimento web (React, Next.js, Node.js e PHP/CodeIgniter) e testes de sistemas para diferentes clientes.",
                     period: "Jun 2021 - Abr 2022",
                     location: "Minas Gerais, Brasil (Remoto)",
+                },
+            ]
+        },
+        projects: {
+            title: "Projetos em Destaque",
+            subtitle: "Sistemas em produção que mudaram a rotina das áreas de negócio.",
+            items: [
+                {
+                    name: "ORION",
+                    tag: "Plataforma de processos",
+                    description: "Plataforma corporativa que digitalizou solicitações entre áreas, não conformidades, documentos, treinamentos, compras e RH, substituindo Fluig, planilhas e pedidos por e-mail.",
+                    impact: ["~5 mil solicitações/mês de semanas para horas", "Admissão digital de dias para minutos", "22 integrações com o ERP Protheus"],
+                    stack: ["Node.js", "TypeScript", "SQL Server", "Next.js", "React", "MUI", "Socket.IO"],
+                },
+                {
+                    name: "Minerva e Data Hub",
+                    tag: "Dados, BI e IA",
+                    description: "Plataforma de dados e BI que transforma os dados do ERP em indicadores para diretoria e controladoria, com arquitetura medalhão e assistente de IA com function calling.",
+                    impact: ["Em produção nas 9 empresas do grupo", "500+ milhões de linhas processadas", "Painel de capital de giro poupa ~2 dias/mês"],
+                    stack: ["NestJS", "Next.js", "PostgreSQL", "BullMQ", "Redis", "Turborepo", "IA (agentes)"],
+                },
+                {
+                    name: "Argos CRM",
+                    tag: "CRM web e mobile",
+                    description: "CRM comercial web e mobile, com funcionamento offline em campo, para carteira, oportunidades, propostas e simulações.",
+                    impact: ["150+ vendedores e gestores", "Crédito de dias para horas", "Simulações de horas para minutos"],
+                    stack: ["Node.js", "Expo", "React Native", "SQL Server", "AdvPL/TLPP"],
+                },
+                {
+                    name: "Infraestrutura e DevOps",
+                    tag: "Cloud e custo",
+                    description: "Migração dos sistemas para a Azure, CI/CD do zero e depois a migração para servidores Linux em provedor nacional.",
+                    impact: ["~84% de redução de custo (R$ 25 mil → R$ 4 mil/mês)", "Deploy de ~16 para 2–3 minutos", "Dashboards de +1 min para segundos"],
+                    stack: ["Azure", "Linux", "Docker", "Nginx", "GitHub Actions", "Grafana"],
                 },
             ]
         },
@@ -187,7 +242,8 @@ const translations: Record<Language, Translations> = {
             categories: {
                 backend: "Backend & Cloud",
                 frontend: "Frontend & Mobile",
-                database: "Banco de Dados & Ferramentas",
+                database: "Dados & Mensageria",
+                quality: "Qualidade, DevOps & IA",
             }
         },
         contact: {
@@ -196,7 +252,7 @@ const translations: Record<Language, Translations> = {
             whatsapp: "WhatsApp",
             email: "Email",
             location: "Localização",
-            locationValue: "Minas Gerais, Brasil",
+            locationValue: "Lavras, MG, Brasil (disponível para remoto)",
             form: {
                 name: "Nome",
                 namePlaceholder: "Seu nome",
@@ -225,18 +281,18 @@ const translations: Record<Language, Translations> = {
         },
         cv: {
             title: "Currículo",
-            role: "Desenvolvedor Full Stack",
-            location: "Minas Gerais, Brasil",
+            role: "Engenheiro de Software Full Stack",
+            location: "Lavras, MG, Brasil",
             contact: {
                 phone: "+55 (35) 99974-6431",
                 email: "jonasnoliveirabr@gmail.com",
-                linkedin: "linkedin.com/in/jonas-n-oliveira",
-                github: "github.com/jonas-oliveira",
-                website: "jonasoliveiradev.vercel.app"
+                linkedin: "linkedin.com/in/jonasdev",
+                github: "github.com/jonasnoliveira",
+                website: "www.jonasdev.com.br"
             },
             summary: {
                 title: "Resumo Profissional",
-                content: "Desenvolvedor Full Stack com experiência no desenvolvimento end-to-end de sistemas web e mobile. Expertise em arquiteturas modernas, DevOps, Cloud Computing e metodologias ágeis. Apaixonado por inovação, qualidade de código e entrega de soluções de alto valor."
+                content: "Engenheiro de Software Full Stack com mais de 5 anos de experiência criando sistemas que reduzem custo, aceleram processos e dão visibilidade ao negócio. Estruturei as áreas de desenvolvimento e de dados de um grupo com 9 empresas, conduzi a migração que cortou ~84% do custo de infraestrutura e entreguei as plataformas de processos e de BI usadas pela diretoria. Aplico IA em produto e no desenvolvimento."
             },
             experience: {
                 title: "Experiência Profissional"
@@ -254,9 +310,9 @@ const translations: Record<Language, Translations> = {
             skills: {
                 title: "Competências",
                 techs: [
-                    "Node.js", "TypeScript", "React", "Next.js", "Angular",
-                    "React Native", "PostgreSQL", "MongoDB", "MySQL",
-                    "Docker", "AWS", "Azure", "CI/CD", "Git"
+                    "TypeScript", "Node.js", "NestJS", "Next.js", "React", "Angular",
+                    "React Native", ".NET (C#)", "Python", "SQL Server", "PostgreSQL",
+                    "Redis", "Docker", "Kubernetes", "Azure", "CI/CD", "IA aplicada"
                 ]
             },
             languages: {
@@ -274,60 +330,101 @@ const translations: Record<Language, Translations> = {
         header: {
             about: "About",
             experience: "Experience",
+            projects: "Projects",
             technologies: "Technologies",
             contact: "Contact",
         },
         hero: {
             greeting: "Hello, I'm Jonas Oliveira",
-            role: "Full Stack Developer",
-            description: "Full Stack Developer passionate about technology, innovation, and high-performance software architecture.",
+            role: "Full Stack Software Engineer",
+            description: "Full Stack Software Engineer. I build systems that cut costs, speed up operations and give the business visibility, from APIs and data to web and mobile apps, with applied AI.",
             cta: "Learn more",
         },
         about: {
             title: "About me",
-            p1: <>I am a <span className="text-primary font-semibold">Full Stack Developer</span> passionate about innovation. My experience includes <strong>end-to-end</strong> development of web and mobile systems, software architecture, DevOps & Cloud, as well as advanced engineering practices to ensure quality, efficiency, and scalability.</>,
-            p2: <>Throughout my career, I have worked on high-complexity projects, implementing agile methodologies (Scrum, Kanban) and practices like <strong>Clean Code, TDD, and Design Patterns</strong>. My approach combines back-end, front-end, databases, and cloud infrastructure, ensuring robust and high-performance solutions.</>,
-            p3: "More than just writing lines of code, I strive to create digital experiences that make a difference.",
+            p1: <>I am a <span className="text-primary font-semibold">Full Stack Software Engineer</span> with 5+ years of experience. At Minas Verde Group (a John Deere dealership group with 9 companies and ~650 employees), I built the software development and data areas from scratch, <strong>cut infrastructure costs by about 84%</strong> and delivered the process and BI platforms used by the executive board.</>,
+            p2: <>I work end to end with <strong>TypeScript, Node.js, NestJS, Next.js, React, Angular, React Native, .NET and Python</strong>, SQL Server and PostgreSQL, Docker, Kubernetes, Azure and CI/CD. I also build AI into products (agents, function calling) and use AI-assisted development every day (Claude Code, Cursor and MCP).</>,
+            p3: "I like working close to the business: understanding the problem, designing the architecture and shipping something that changes how people work.",
         },
         experience: {
             title: "My Journey",
-            subtitle: "A trajectory focused on delivering value through technology and innovation.",
+            subtitle: "Results delivered on real systems, from requirements to production.",
             present: "Present",
             items: [
                 {
-                    role: "Full Stack Analyst",
+                    role: "Full Stack Software Engineer",
                     company: "Minas Verde John Deere",
-                    description: "Responsible for the entire software development life cycle, from conception to deployment and maintenance.",
+                    description: "John Deere dealership group with 9 companies, 48 branches and ~650 employees. I built the software development and data areas from scratch and serve sales, finance, controlling, HR, purchasing, projects and operations.",
                     period: "Dec 2024 - Present",
                     location: "Lavras, Minas Gerais, Brazil",
+                    highlights: [
+                        "ORION: technical owner of the group's process platform; ~5,000 requests per month from weeks to hours and 22 integrations with the Protheus ERP.",
+                        "Minerva and Data Hub: data and BI platform built solo, live in all 9 companies, with an AI assistant presented to the board.",
+                        "Argos CRM: BI, integrations and DevOps for the web and mobile (offline) CRM used by 150+ salespeople; credit approval from days to hours.",
+                        "Infrastructure: moved systems to Azure, built CI/CD (deploys from ~16 to 2–3 min) and migrated to Linux servers, cutting costs by ~84%.",
+                    ],
                 },
                 {
                     role: "Full Stack Developer",
                     company: "Uai Code",
-                    description: "Development and maintenance of web and mobile systems, including ERPs and transport platforms.",
+                    description: "Web and mobile systems for clients with .NET (C#), Angular, Node.js, TypeScript and React: the Gestor Uai ERP (finance, inventory and invoicing) and the Uai Drive ride and delivery platform. CI/CD and deployments on Azure and Docker.",
                     period: "Oct 2023 - Jan 2025",
                     location: "Minas Gerais, Brazil (Remote)",
                 },
                 {
                     role: "Web Developer",
-                    company: "RAVANEDA CONSULTORIA E TECNOLOGIA LTDA",
-                    description: "Full Stack development with Angular and Node.js. Implementation of robust APIs and performant interfaces.",
+                    company: "Ravaneda Consultoria e Tecnologia",
+                    description: "Full stack development with .NET and Angular (plus Node.js, TypeORM and PostgreSQL): secure REST APIs and high-performance interfaces in an agile team (Scrum and Kanban).",
                     period: "Jun 2023 - Feb 2024",
                     location: "Curitiba, Paraná, Brazil (Remote)",
                 },
                 {
                     role: "Full Stack Developer",
                     company: "Obra Prima",
-                    description: "Responsible for the development cycle of web projects, maintenance of client portal and APIs.",
+                    description: "Customer portal and .NET APIs (ASP.NET MVC, C# and SQL Server): new features, fixes and optimizations in an agile team.",
                     period: "May 2022 - Nov 2022",
                     location: "Curitiba, Paraná, Brazil (Remote)",
                 },
                 {
                     role: "Full Stack Developer",
                     company: "TI Moderna",
-                    description: "Acting as Web Developer and System Tester in various modern IT projects.",
+                    description: "Web development (React, Next.js, Node.js and PHP/CodeIgniter) and software testing for multiple clients.",
                     period: "Jun 2021 - Apr 2022",
                     location: "Minas Gerais, Brazil (Remote)",
+                },
+            ]
+        },
+        projects: {
+            title: "Featured Projects",
+            subtitle: "Production systems that changed how business teams work.",
+            items: [
+                {
+                    name: "ORION",
+                    tag: "Process platform",
+                    description: "Enterprise platform that digitized cross-team requests, non-conformities, documents, training, purchasing and HR, replacing Fluig, spreadsheets and email requests.",
+                    impact: ["~5,000 requests/month from weeks to hours", "Digital onboarding from days to minutes", "22 integrations with the Protheus ERP"],
+                    stack: ["Node.js", "TypeScript", "SQL Server", "Next.js", "React", "MUI", "Socket.IO"],
+                },
+                {
+                    name: "Minerva and Data Hub",
+                    tag: "Data, BI and AI",
+                    description: "Data and BI platform that turns ERP data into metrics for leadership and controlling, with a medallion architecture and an AI assistant using function calling.",
+                    impact: ["Live in all 9 group companies", "500M+ rows processed", "Working capital dashboard saves ~2 days/month"],
+                    stack: ["NestJS", "Next.js", "PostgreSQL", "BullMQ", "Redis", "Turborepo", "AI agents"],
+                },
+                {
+                    name: "Argos CRM",
+                    tag: "Web and mobile CRM",
+                    description: "Web and mobile sales CRM, working offline in the field, for portfolio, opportunities, proposals and simulations.",
+                    impact: ["150+ salespeople and managers", "Credit approval from days to hours", "Simulations from hours to minutes"],
+                    stack: ["Node.js", "Expo", "React Native", "SQL Server", "AdvPL/TLPP"],
+                },
+                {
+                    name: "Infrastructure and DevOps",
+                    tag: "Cloud and cost",
+                    description: "Moved company systems to Azure, built CI/CD from scratch and later migrated to Linux servers at a local provider.",
+                    impact: ["~84% cost reduction (R$25k → R$4k/month)", "Deploys from ~16 to 2–3 minutes", "Dashboards from 1+ min to seconds"],
+                    stack: ["Azure", "Linux", "Docker", "Nginx", "GitHub Actions", "Grafana"],
                 },
             ]
         },
@@ -337,7 +434,8 @@ const translations: Record<Language, Translations> = {
             categories: {
                 backend: "Backend & Cloud",
                 frontend: "Frontend & Mobile",
-                database: "Database & Tools",
+                database: "Data & Messaging",
+                quality: "Quality, DevOps & AI",
             }
         },
         contact: {
@@ -346,7 +444,7 @@ const translations: Record<Language, Translations> = {
             whatsapp: "WhatsApp",
             email: "Email",
             location: "Location",
-            locationValue: "Minas Gerais, Brazil",
+            locationValue: "Lavras, MG, Brazil (open to remote)",
             form: {
                 name: "Name",
                 namePlaceholder: "Your name",
@@ -375,18 +473,18 @@ const translations: Record<Language, Translations> = {
         },
         cv: {
             title: "Curriculum Vitae",
-            role: "Full Stack Developer",
-            location: "Minas Gerais, Brazil",
+            role: "Full Stack Software Engineer",
+            location: "Lavras, MG, Brazil",
             contact: {
                 phone: "+55 (35) 99974-6431",
                 email: "jonasnoliveirabr@gmail.com",
-                linkedin: "linkedin.com/in/jonas-n-oliveira",
-                github: "github.com/jonas-oliveira",
-                website: "jonasoliveiradev.vercel.app"
+                linkedin: "linkedin.com/in/jonasdev",
+                github: "github.com/jonasnoliveira",
+                website: "www.jonasdev.com.br"
             },
             summary: {
                 title: "Professional Summary",
-                content: "Full Stack Developer with experience in end-to-end development of web and mobile systems. Expertise in modern architectures, DevOps, Cloud Computing, and agile methodologies. Passionate about innovation, code quality, and delivering high-value solutions."
+                content: "Full Stack Software Engineer with 5+ years of experience building systems that cut costs, speed up operations and give the business visibility. Built the development and data areas of a 9-company group, led the migration that cut infrastructure costs by ~84% and delivered the process and BI platforms used by leadership. I apply AI in products and in development."
             },
             experience: {
                 title: "Professional Experience"
@@ -404,9 +502,9 @@ const translations: Record<Language, Translations> = {
             skills: {
                 title: "Skills",
                 techs: [
-                    "Node.js", "TypeScript", "React", "Next.js", "Angular",
-                    "React Native", "PostgreSQL", "MongoDB", "MySQL",
-                    "Docker", "AWS", "Azure", "CI/CD", "Git"
+                    "TypeScript", "Node.js", "NestJS", "Next.js", "React", "Angular",
+                    "React Native", ".NET (C#)", "Python", "SQL Server", "PostgreSQL",
+                    "Redis", "Docker", "Kubernetes", "Azure", "CI/CD", "Applied AI"
                 ]
             },
             languages: {

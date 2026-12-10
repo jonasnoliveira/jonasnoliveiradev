@@ -102,6 +102,13 @@ export default function CVPage() {
                                             <p className="text-sm text-base-content/60 leading-relaxed text-justify print:text-gray-800">
                                                 {exp.description}
                                             </p>
+                                            {exp.highlights && (
+                                                <ul className="mt-2 space-y-1 list-disc pl-5 text-sm text-base-content/60 print:text-gray-800">
+                                                    {exp.highlights.map((h, i) => (
+                                                        <li key={i}>{h}</li>
+                                                    ))}
+                                                </ul>
+                                            )}
                                         </div>
                                     ))}
                                 </div>

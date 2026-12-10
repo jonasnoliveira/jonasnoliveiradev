@@ -55,6 +55,13 @@ const Experience = () => {
                                     <p className="mt-4 text-base-content/80 leading-relaxed">
                                         {exp.description}
                                     </p>
+                                    {exp.highlights && (
+                                        <ul className="mt-4 space-y-2 list-disc pl-5 text-base-content/80 leading-relaxed marker:text-primary">
+                                            {exp.highlights.map((h, i) => (
+                                                <li key={i}>{h}</li>
+                                            ))}
+                                        </ul>
+                                    )}
                                 </div>
                             </div>
                         </motion.div>
