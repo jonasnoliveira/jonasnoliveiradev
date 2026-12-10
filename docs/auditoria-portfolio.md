@@ -16,6 +16,19 @@ Falhas apontadas: contraste de cor, CSS bloqueando a renderização (~90 ms), JS
 
 > O Lighthouse "SEO 100" só checa o básico (title, meta description, status HTTP). Hoje não existem robots.txt nem sitemap.xml (ambos 404), hreflang, canonical, JSON-LD ou versão `/en` indexável. A nota alta esconde esses buracos.
 
+## Lighthouse: depois (produção, `6344fa8`, 10/12/2026)
+
+| Categoria       | Mobile | Desktop |
+|-----------------|:------:|:-------:|
+| Performance     | 96–97  | 100     |
+| Acessibilidade  | 100    | 100     |
+| Boas práticas   | 100    | 100     |
+| SEO             | 100    | 100     |
+
+Mobile: LCP 2,6 s · TBT 30–80 ms · CLS 0. Desktop: LCP 0,5 s.
+`robots.txt`, `sitemap.xml` (com hreflang), canonical, JSON-LD `Person`, imagem OG por idioma e `/en` indexável agora existem.
+O que ainda resta no Lighthouse: ~80 KiB de JS não usado na primeira carga (formulário com Zod/RHF e motion) e ~14 KiB de polyfills legados.
+
 ## Notas (0–10)
 
 | Eixo | Nota |
