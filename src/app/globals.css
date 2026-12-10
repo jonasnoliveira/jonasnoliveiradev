@@ -1,56 +1,125 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme */
 :root {
-  /* Valores padrão para o tema claro */
-  --foreground-rgb: 0, 0, 0;
-  /* Texto preto */
-  --background-start-rgb: 214, 219, 220;
-  /* Fundo claro */
-  --background-end-rgb: 255, 255, 255;
-  /* Fundo claro */
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f6;
+  --foreground: #17171c;
+  --muted: #52525e;
+  --border: #e4e4ea;
+  --primary: #6d28d9;
+  --primary-foreground: #ffffff;
+  --accent: #be185d;
+  --ring: #7c3aed;
+  --glow: rgb(124 58 237 / 0.10);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Valores para o tema escuro */
-    --foreground-rgb: 255, 255, 255;
-    /* Texto branco */
-    --background-start-rgb: 0, 0, 0;
-    /* Fundo escuro */
-    --background-end-rgb: 0, 0, 0;
-    /* Fundo escuro */
+/* Dark theme (default) */
+.dark {
+  --background: #09090d;
+  --surface: #111117;
+  --surface-2: #17171f;
+  --foreground: #ececf1;
+  --muted: #a3a3b2;
+  --border: #25252f;
+  --primary: #a78bfa;
+  --primary-foreground: #0b0814;
+  --accent: #f472b6;
+  --ring: #c4b5fd;
+  --glow: rgb(139 92 246 / 0.16);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
   }
-}
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
   }
 
-  .glass-panel {
-    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  html.dark {
+    color-scheme: dark;
   }
-}
 
-html {
-  scroll-behavior: smooth;
-}
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-body {
-  @apply bg-base-100 text-base-content antialiased selection:bg-primary selection:text-white;
+  ::selection {
+    background: color-mix(in oklab, var(--color-primary) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @media print {
   @page {
-    margin: 0;
     size: A4;
+    margin: 12mm 14mm;
   }
 
+  :root,
+  .dark {
+    --background: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --foreground: #0a0a0a;
+    --muted: #3f3f46;
+    --border: #d4d4d8;
+    --primary: #4c1d95;
+    --accent: #9d174d;
+  }
+
+  html,
   body {
-    background: white !important;
-    color: black !important;
+    background: #fff !important;
+    color: #000 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
