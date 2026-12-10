@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: "Jonas Oliveira · Full Stack Software Engineer",
     description:
-      "Full Stack Software Engineer (Node.js, TypeScript, React, Next.js, NestJS, .NET). 5+ years building systems that cut costs and turn weeks of process into hours. Open to remote work.",
+      "Full Stack Software Engineer (Node.js, TypeScript, React, Next.js, NestJS, .NET). 5+ years building systems that cut costs and turn weeks of process into minutes. Open to remote work.",
     cvTitle: "Resume · Jonas Oliveira",
     cvDescription:
       "Resume of Jonas Oliveira, Full Stack Software Engineer: experience, key results, education and technical skills.",
@@ -28,14 +28,14 @@ export const en: Dictionary = {
   hero: {
     availability: "Open to remote opportunities",
     eyebrow: "Full Stack Software Engineer · Brazil",
-    title: "Systems that cut costs and turn weeks of process into hours.",
+    title: "Systems that cut costs and turn weeks of process into minutes.",
     lead: "5+ years shipping end to end with Node.js, TypeScript, React, Next.js, NestJS and .NET. At Minas Verde Group (a John Deere dealership), I built the software and data engineering functions from scratch for 9 companies and ~650 employees.",
     primaryCta: "Get in touch",
     downloadCv: "Download resume (PDF)",
     metrics: [
       { value: "−84%", label: "infrastructure cost", detail: "from ~BRL 25k to ~BRL 4k per month" },
       { value: "16 → 2–3 min", label: "deployment time", detail: "CI/CD with GitHub Actions built from scratch" },
-      { value: "5k/month", label: "requests from weeks to hours", detail: "on the ORION process platform" },
+      { value: "5k/month", label: "requests from weeks to minutes", detail: "on the ORION process platform" },
     ],
   },
   about: {
@@ -71,7 +71,7 @@ export const en: Dictionary = {
           "22 integrations with the TOTVS Protheus ERP.",
         ],
         results: [
-          "~5,000 requests/month: from weeks to hours",
+          "~5,000 requests/month: from weeks to minutes",
           "Non-conformities: from months to under 72 h",
           "Digital onboarding: from days to minutes",
           "~2 h/day of manual re-entry removed",
@@ -273,7 +273,7 @@ export const en: Dictionary = {
     resultsTitle: "Key results",
     results: [
       "Cut infrastructure costs by ~84% (~BRL 25k → ~BRL 4k/month) by migrating all systems from Azure to Linux servers at a local cloud provider.",
-      "~5,000 requests per month from weeks to hours on the process platform used by ~650 employees across 9 companies.",
+      "~5,000 requests per month from weeks to minutes on the process platform used by ~650 employees across 9 companies.",
       "Single-handedly delivered the data and BI platform in production across 9 companies; the working-capital dashboard saves ~2 person-days per month.",
       "Credit approval from days to hours by integrating the sales CRM (150+ users) with the process platform.",
       "Deployments from ~16 to 2–3 minutes and dashboards from over 1 minute to seconds.",

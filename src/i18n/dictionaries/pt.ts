@@ -4,7 +4,7 @@ export const pt: Dictionary = {
   meta: {
     title: "Jonas Oliveira · Engenheiro de Software Full Stack",
     description:
-      "Engenheiro de Software Full Stack (Node.js, TypeScript, React, Next.js, NestJS, .NET). +5 anos construindo sistemas que cortam custo e transformam semanas de processo em horas. Aberto a remoto.",
+      "Engenheiro de Software Full Stack (Node.js, TypeScript, React, Next.js, NestJS, .NET). +5 anos construindo sistemas que cortam custo e transformam semanas de processo em minutos. Aberto a remoto.",
     cvTitle: "Currículo · Jonas Oliveira",
     cvDescription:
       "Currículo de Jonas Oliveira, Engenheiro de Software Full Stack: experiência, resultados, formação e competências técnicas.",
@@ -28,14 +28,14 @@ export const pt: Dictionary = {
   hero: {
     availability: "Aberto a oportunidades remotas",
     eyebrow: "Engenheiro de Software Full Stack · Lavras, MG",
-    title: "Sistemas que cortam custo e transformam semanas de processo em horas.",
+    title: "Sistemas que cortam custo e transformam semanas de processo em minutos.",
     lead: "Mais de 5 anos entregando de ponta a ponta com Node.js, TypeScript, React, Next.js, NestJS e .NET. No Grupo Minas Verde (John Deere), estruturei do zero as áreas de desenvolvimento e de dados de 9 empresas e ~650 colaboradores.",
     primaryCta: "Fale comigo",
     downloadCv: "Baixar CV (PDF)",
     metrics: [
       { value: "−84%", label: "custo de infraestrutura", detail: "de ~R$ 25 mil para ~R$ 4 mil por mês" },
       { value: "16 → 2–3 min", label: "tempo de deploy", detail: "CI/CD com GitHub Actions implantado do zero" },
-      { value: "5 mil/mês", label: "solicitações de semanas para horas", detail: "na plataforma de processos ORION" },
+      { value: "5 mil/mês", label: "solicitações de semanas para minutos", detail: "na plataforma de processos ORION" },
     ],
   },
   about: {
@@ -71,7 +71,7 @@ export const pt: Dictionary = {
           "22 integrações com o ERP TOTVS Protheus.",
         ],
         results: [
-          "~5 mil solicitações/mês: de semanas para horas",
+          "~5 mil solicitações/mês: de semanas para minutos",
           "Não conformidades: de meses para até 72 h",
           "Admissão digital: de dias para minutos",
           "~2 h/dia de redigitação eliminadas",
@@ -273,7 +273,7 @@ export const pt: Dictionary = {
     resultsTitle: "Resultados em destaque",
     results: [
       "Corte de ~84% no custo de infraestrutura (~R$ 25 mil → ~R$ 4 mil/mês) migrando os sistemas da Azure para servidores Linux em provedor nacional.",
-      "~5 mil solicitações por mês de semanas para horas na plataforma de processos usada por ~650 colaboradores de 9 empresas.",
+      "~5 mil solicitações por mês de semanas para minutos na plataforma de processos usada por ~650 colaboradores de 9 empresas.",
       "Plataforma de dados e BI entregue sozinho, em produção nas 9 empresas; o painel de capital de giro poupa ~2 dias de trabalho por mês.",
       "Análise de crédito de dias para horas integrando o CRM comercial (150+ usuários) à plataforma de processos.",
       "Deploy de ~16 para 2–3 minutos e dashboards de mais de 1 minuto para segundos.",
