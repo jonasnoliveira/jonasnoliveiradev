@@ -163,23 +163,6 @@ export default function CVPage() {
                     </div>
                 </div>
             </main>
-
-            <style jsx global>{`
-                @media print {
-                    @page {
-                        margin: 0;
-                        size: A4;
-                    }
-                    body {
-                        background: white !important;
-                        color: black !important;
-                        -webkit-print-color-adjust: exact;
-                    }
-                    .print\\:hidden {
-                        display: none !important;
-                    }
-                }
-            `}</style>
         </div>
     );
 }
