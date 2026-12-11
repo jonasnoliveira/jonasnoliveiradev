@@ -106,3 +106,22 @@ test.describe("seo files", () => {
     expect(xml).toContain('hreflang="pt-BR"');
   });
 });
+
+test.describe("preview versions", () => {
+  for (const version of ["editorial", "blueprint"] as const) {
+    for (const [locale, heading] of [
+      ["pt", "Sistemas que cortam custo"],
+      ["en", "Systems that cut costs"],
+    ] as const) {
+      test(`/${locale}/v/${version} renders, is not indexed and links the other versions`, async ({ page }) => {
+        await page.goto(`/${locale}/v/${version}`);
+        await expect(page.getByRole("heading", { level: 1 })).toContainText(heading);
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+        const versions = page.getByRole("navigation", { name: locale === "pt" ? "Versões do portfólio" : "Portfolio versions" });
+        await expect(versions.getByRole("link")).toHaveCount(3);
+        await expect(versions.locator('[aria-current="page"]')).toHaveAttribute("href", `/${locale}/v/${version}`);
+        await expect(page.getByRole("link", { name: "jonasnoliveirabr@gmail.com" })).toBeVisible();
+      });
+    }
+  }
+});
