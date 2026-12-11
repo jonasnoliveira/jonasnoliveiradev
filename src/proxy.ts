@@ -10,7 +10,12 @@ export function proxy(request: NextRequest) {
   const locale = matchLocale(request.headers.get("accept-language"));
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url, 308);
+  // 307, not 308: a permanent redirect is cached by the browser, so a visitor who
+  // later switches the device language would stay stuck on the first locale.
+  const response = NextResponse.redirect(url, 307);
+  response.headers.set("Vary", "Accept-Language");
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
 
 export const config = {

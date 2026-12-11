@@ -25,6 +25,22 @@ test.describe("home", () => {
     await context.close();
   });
 
+  test("locale redirect is temporary so a device language change is honoured", async ({ request }) => {
+    const res = await request.get("/", { maxRedirects: 0, headers: { "accept-language": "pt-BR" } });
+    expect(res.status()).toBe(307);
+    expect(res.headers()["vary"]).toContain("Accept-Language");
+  });
+
+  for (const scheme of ["light", "dark"] as const) {
+    test(`theme follows the device (${scheme})`, async ({ browser }) => {
+      const context = await browser.newContext({ colorScheme: scheme });
+      const page = await context.newPage();
+      await page.goto("/pt");
+      await expect(page.locator("html")).toHaveClass(new RegExp(scheme));
+      await context.close();
+    });
+  }
+
   test("anchor navigation reaches each section", async ({ page, isMobile }) => {
     await page.goto("/pt");
     for (const [label, id] of [
