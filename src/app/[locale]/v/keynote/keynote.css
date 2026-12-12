@@ -1,0 +1,702 @@
+/* Keynote: one number per slide, animated by scroll position (pure CSS, progressive). */
+/* In the components layer so Tailwind utilities on shared components still win. */
+@layer components {
+  .kn {
+    --background: #f3f1ea;
+    --surface: #e9e6dc;
+    --foreground: #0d0d0c;
+    --muted: #55524b;
+    --border: #cfcabd;
+    --primary: #0d0d0c;
+    --primary-foreground: #ffe24a;
+    --accent: #0d0d0c;
+    --ring: #0d0d0c;
+    --hl: #ffe24a;
+    --hl-ink: #0d0d0c;
+    --track: #dcd7ca;
+
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--kn-display), system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  .dark .kn {
+    --background: #0b0b0a;
+    --surface: #161614;
+    --foreground: #f3f0e6;
+    --muted: #a39f94;
+    --border: #2b2a26;
+    --primary: #ffe24a;
+    --primary-foreground: #0b0b0a;
+    --accent: #ffe24a;
+    --ring: #ffe24a;
+    --track: #24231f;
+  }
+
+  body:has(.kn) {
+    background: var(--background);
+  }
+
+  .kn a {
+    color: inherit;
+  }
+
+  .kn a:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  .kn-skip {
+    position: absolute;
+    left: -999px;
+  }
+
+  .kn-skip:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 60;
+    background: var(--hl);
+    color: var(--hl-ink);
+    padding: 0.5rem 1rem;
+  }
+
+  .kn-topbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.5rem;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+    background: color-mix(in oklab, var(--background) 82%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .kn-id {
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+
+  .kn-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  /* Slides */
+  .kn-slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 6rem max(clamp(1.25rem, 6vw, 6rem), calc((100% - 72rem) / 2)) 5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .kn-slide-head {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: clamp(1.5rem, 4vh, 3rem);
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .kn-slide-head > span:first-child {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+
+  .kn-hl,
+  .kn mark {
+    background: var(--hl);
+    color: var(--hl-ink);
+    padding: 0 0.12em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Hero */
+  .kn-hero {
+    border-top: 0;
+  }
+
+  .kn-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .kn-live {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 99px;
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgb(34 197 94 / 0.18);
+  }
+
+  .kn-hero h1 {
+    margin: 1.5rem 0 0;
+    font-size: clamp(3.2rem, 12vw, 10rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .kn-hero h1 s {
+    color: var(--muted);
+    text-decoration-thickness: 0.08em;
+    text-decoration-color: var(--foreground);
+  }
+
+  .kn-lead {
+    margin: 2rem 0 0;
+    max-width: 44rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .kn-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .kn-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0.6rem 1.4rem;
+    border: 2px solid var(--foreground);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .kn-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .kn-btn-hl {
+    background: var(--hl);
+    border-color: var(--hl);
+    color: var(--hl-ink) !important;
+  }
+
+  .kn-btn-xl {
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    min-height: 4rem;
+    padding-inline: 2rem;
+    word-break: break-all;
+  }
+
+  .kn-scroll {
+    margin-top: 4rem;
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Stat slides */
+  .kn-big {
+    margin: 0;
+    font-size: clamp(4rem, 17vw, 13rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kn-big s {
+    color: var(--muted);
+    text-decoration-thickness: 0.06em;
+  }
+
+  .kn-big small {
+    font-size: 0.32em;
+    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+
+  .kn-caption {
+    margin: 2rem 0 0;
+    max-width: 36rem;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .kn-caption-lg {
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    max-width: 42rem;
+  }
+
+  .kn-bars {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .kn-bar-row {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .kn-bar-label {
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.9rem;
+    text-align: right;
+  }
+
+  .kn-bar {
+    display: block;
+    height: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .kn-bar-old {
+    width: 100%;
+    background: repeating-linear-gradient(
+      135deg,
+      var(--track) 0 8px,
+      transparent 8px 14px
+    );
+    outline: 2px solid var(--track);
+    outline-offset: -2px;
+  }
+
+  .kn-bar-new {
+    background: var(--hl);
+    width: var(--to);
+  }
+
+  .kn-unit {
+    margin: 0;
+    padding-left: 7.5rem;
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .kn-track {
+    position: relative;
+    height: 0.75rem;
+    margin-top: 2.5rem;
+    background: var(--track);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .kn-track-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--to);
+    background: var(--hl);
+    border-radius: 99px;
+  }
+
+  .kn-swap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.3em;
+    margin: 0;
+    font-size: clamp(3.2rem, 12vw, 10rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .kn-swap-old {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 0.07em;
+    text-decoration-color: var(--foreground);
+  }
+
+  .kn-arrow {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .kn-dots {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: clamp(0.4rem, 1.2vw, 0.9rem);
+    max-width: 40rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    view-timeline: --kn-dots block;
+  }
+
+  .kn-dots li {
+    aspect-ratio: 1;
+    border-radius: 99px;
+    background: var(--hl);
+  }
+
+  .kn-scope {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: clamp(1.5rem, 6vw, 5rem);
+    margin-top: 3rem;
+  }
+
+  .kn-scope div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .kn-scope dt {
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .kn-scope dd {
+    margin: 0;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  /* Cases */
+  .kn-h2 {
+    margin: 0;
+    font-size: clamp(2rem, 5.5vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .kn-note {
+    margin-top: 1rem;
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .kn-case-grid {
+    display: grid;
+    gap: 1px;
+    margin-top: 2.5rem;
+    padding: 0;
+    list-style: none;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .kn-case {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--background);
+  }
+
+  .kn-case-tag {
+    margin: 0;
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .kn-case h3 {
+    margin: 0.4rem 0 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .kn-case-result {
+    margin: 1.25rem 0 0;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .kn-case-result::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.35rem;
+    margin-bottom: 0.75rem;
+    background: var(--hl);
+  }
+
+  .kn-case-problem {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .kn-case-more {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+  }
+
+  .kn-case-more li {
+    padding: 0.35rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .kn-case-stack {
+    margin: auto 0 0;
+    padding-top: 1.25rem;
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 820px) {
+    .kn-case-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Career timeline: vertical on phones, a horizontal strip on desktop */
+  .kn-timeline {
+    display: grid;
+    gap: 0;
+    margin-top: 2.5rem;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid var(--foreground);
+  }
+
+  .kn-timeline > li {
+    position: relative;
+    padding: 0 0 2rem 1.5rem;
+  }
+
+  .kn-timeline > li::before {
+    content: "";
+    position: absolute;
+    left: -0.45rem;
+    top: 0.25rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 99px;
+    background: var(--background);
+    border: 2px solid var(--foreground);
+  }
+
+  .kn-timeline > li:first-child::before {
+    background: var(--hl);
+    border-color: var(--hl);
+  }
+
+  .kn-period {
+    margin: 0;
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .kn-timeline h3 {
+    margin: 0.3rem 0 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .kn-role {
+    margin: 0.1rem 0 0 !important;
+    font-weight: 600;
+  }
+
+  .kn-timeline p:not(.kn-period) {
+    margin: 0.5rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .kn-timeline .kn-role {
+    color: var(--foreground);
+  }
+
+  @media (min-width: 960px) {
+    .kn-timeline {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      padding: 1.75rem 0 1rem;
+      border-left: 0;
+      border-top: 2px solid var(--foreground);
+      scroll-snap-type: x mandatory;
+    }
+
+    .kn-timeline > li {
+      flex: 0 0 18rem;
+      padding: 0;
+      scroll-snap-align: start;
+    }
+
+    .kn-timeline > li::before {
+      left: 0;
+      top: -2.25rem;
+    }
+  }
+
+  .kn-stackline {
+    margin-top: 2.5rem;
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  /* Close */
+  .kn-close .kn-big {
+    font-size: clamp(3rem, 10vw, 8rem);
+    text-wrap: balance;
+  }
+
+  .kn-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2rem;
+    font-weight: 600;
+  }
+
+  .kn-links a {
+    text-underline-offset: 0.25em;
+  }
+
+  .kn-links a:hover {
+    text-decoration-color: var(--hl);
+    text-decoration-thickness: 3px;
+  }
+
+  .kn-foot {
+    margin-top: 4rem;
+    padding-bottom: 3rem;
+    font-family: var(--kn-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Scroll-driven motion. Without support, or with reduced motion, everything sits in its final state. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .kn-shrink {
+        animation: kn-shrink linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 55%;
+      }
+
+      .kn-swap-old {
+        animation: kn-strike linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 45%;
+      }
+
+      .kn-swap-new {
+        animation: kn-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 50% cover 55%;
+      }
+
+      .kn-dots li {
+        animation: kn-dot linear both;
+        animation-timeline: --kn-dots;
+        animation-range: entry calc(10% + var(--i) * 3.5%) entry
+          calc(14% + var(--i) * 3.5%);
+      }
+
+      .kn-big,
+      .kn-h2 {
+        animation: kn-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  @keyframes kn-shrink {
+    from {
+      width: 100%;
+    }
+    to {
+      width: var(--to);
+    }
+  }
+
+  @keyframes kn-strike {
+    from {
+      color: var(--foreground);
+      text-decoration-color: transparent;
+    }
+    to {
+      color: var(--muted);
+      text-decoration-color: var(--foreground);
+    }
+  }
+
+  @keyframes kn-rise {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes kn-dot {
+    from {
+      background: var(--track);
+      transform: scale(0.6);
+    }
+    to {
+      background: var(--hl);
+      transform: none;
+    }
+  }
+
+  @keyframes kn-in {
+    from {
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

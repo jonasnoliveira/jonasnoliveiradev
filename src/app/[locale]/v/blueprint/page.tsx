@@ -9,8 +9,18 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { profile } from "@/lib/site";
 import "./blueprint.css";
 
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--bp-sans", display: "swap" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--bp-mono", display: "swap" });
+const sans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--bp-sans",
+  display: "swap",
+});
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--bp-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -19,14 +29,37 @@ type Diff = { key: string; before: string; after: string; note: string };
 /** The three headline numbers written as before/after diffs. Same facts as hero.metrics. */
 const copy: Record<
   Locale,
-  { diffTitle: string; diffs: Diff[]; production: string; log: string; readme: string; contactCmd: string; cvCmd: string }
+  {
+    diffTitle: string;
+    diffs: Diff[];
+    production: string;
+    log: string;
+    readme: string;
+    contactCmd: string;
+    cvCmd: string;
+  }
 > = {
   pt: {
     diffTitle: "antes → depois",
     diffs: [
-      { key: "custo de infraestrutura", before: "~R$ 25 mil/mês", after: "~R$ 4 mil/mês", note: "−84%" },
-      { key: "tempo de deploy", before: "~16 min", after: "2–3 min", note: "CI/CD do zero" },
-      { key: "5 mil solicitações/mês", before: "semanas", after: "minutos", note: "ORION" },
+      {
+        key: "custo de infraestrutura",
+        before: "~R$ 25 mil/mês",
+        after: "~R$ 4 mil/mês",
+        note: "−84%",
+      },
+      {
+        key: "tempo de deploy",
+        before: "~16 min",
+        after: "2–3 min",
+        note: "CI/CD do zero",
+      },
+      {
+        key: "5 mil solicitações/mês",
+        before: "semanas",
+        after: "minutos",
+        note: "ORION",
+      },
     ],
     production: "em produção",
     log: "histórico",
@@ -37,9 +70,24 @@ const copy: Record<
   en: {
     diffTitle: "before → after",
     diffs: [
-      { key: "infrastructure cost", before: "~R$25k/month", after: "~R$4k/month", note: "−84%" },
-      { key: "deploy time", before: "~16 min", after: "2–3 min", note: "CI/CD from scratch" },
-      { key: "5k requests/month", before: "weeks", after: "minutes", note: "ORION" },
+      {
+        key: "infrastructure cost",
+        before: "~R$25k/month",
+        after: "~R$4k/month",
+        note: "−84%",
+      },
+      {
+        key: "deploy time",
+        before: "~16 min",
+        after: "2–3 min",
+        note: "CI/CD from scratch",
+      },
+      {
+        key: "5k requests/month",
+        before: "weeks",
+        after: "minutes",
+        note: "ORION",
+      },
     ],
     production: "in production",
     log: "history",
@@ -49,7 +97,9 @@ const copy: Record<
   },
 };
 
-export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/blueprint">) {
+export default async function BlueprintPage({
+  params,
+}: PageProps<"/[locale]/v/blueprint">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
@@ -104,7 +154,12 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
             <a className="bp-btn" href={profile.cvPdf[locale]} download>
               {t.hero.downloadCv}
             </a>
-            <a className="bp-btn" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              className="bp-btn"
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               GitHub
             </a>
           </p>
@@ -131,8 +186,17 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
           </figure>
         </section>
 
-        <section id="about" className="bp-wrap bp-section" aria-labelledby="about-h">
-          <Heading path="about" kicker={t.about.kicker} id="about-h" title={t.about.title} />
+        <section
+          id="about"
+          className="bp-wrap bp-section"
+          aria-labelledby="about-h"
+        >
+          <Heading
+            path="about"
+            kicker={t.about.kicker}
+            id="about-h"
+            title={t.about.title}
+          />
           <div className="bp-about">
             <div className="bp-panel">
               <p className="bp-panel-title">
@@ -155,13 +219,26 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
           </div>
         </section>
 
-        <section id="cases" className="bp-wrap bp-section" aria-labelledby="cases-h">
-          <Heading path="cases" kicker={t.projects.kicker} id="cases-h" title={t.projects.title} />
+        <section
+          id="cases"
+          className="bp-wrap bp-section"
+          aria-labelledby="cases-h"
+        >
+          <Heading
+            path="cases"
+            kicker={t.projects.kicker}
+            id="cases-h"
+            title={t.projects.title}
+          />
           <p className="bp-sub">{t.projects.subtitle}</p>
           <p className="bp-sub bp-small">{t.projects.privateNote}</p>
           <div className="bp-cases">
             {t.projects.items.map((p) => (
-              <article key={p.id} className="bp-panel bp-case" aria-labelledby={`case-${p.id}`}>
+              <article
+                key={p.id}
+                className="bp-panel bp-case"
+                aria-labelledby={`case-${p.id}`}
+              >
                 <header className="bp-panel-title">
                   <span>{p.id}/</span>
                   <span className="bp-prod">
@@ -172,15 +249,21 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
                 <div className="bp-panel-body">
                   <p className="bp-tag">{p.tag}</p>
                   <h3 id={`case-${p.id}`}>{p.name}</h3>
-                  <h4 className="bp-label"># {t.projects.labels.problem.toLowerCase()}</h4>
+                  <h4 className="bp-label">
+                    # {t.projects.labels.problem.toLowerCase()}
+                  </h4>
                   <p className="bp-problem">{p.problem}</p>
-                  <h4 className="bp-label"># {t.projects.labels.actions.toLowerCase()}</h4>
+                  <h4 className="bp-label">
+                    # {t.projects.labels.actions.toLowerCase()}
+                  </h4>
                   <ul className="bp-actions">
                     {p.actions.map((a) => (
                       <li key={a}>{a}</li>
                     ))}
                   </ul>
-                  <h4 className="bp-label"># {t.projects.labels.results.toLowerCase()}</h4>
+                  <h4 className="bp-label">
+                    # {t.projects.labels.results.toLowerCase()}
+                  </h4>
                   <ul className="bp-results">
                     {p.results.map((r) => (
                       <li key={r}>{r}</li>
@@ -197,8 +280,17 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
           </div>
         </section>
 
-        <section id="log" className="bp-wrap bp-section" aria-labelledby="log-h">
-          <Heading path={c.log} kicker={t.experience.kicker} id="log-h" title={t.experience.title} />
+        <section
+          id="log"
+          className="bp-wrap bp-section"
+          aria-labelledby="log-h"
+        >
+          <Heading
+            path={c.log}
+            kicker={t.experience.kicker}
+            id="log-h"
+            title={t.experience.title}
+          />
           <ol className="bp-log">
             {t.experience.jobs.map((j, i) => (
               <li key={j.company} className={i === 0 ? "bp-head" : undefined}>
@@ -221,7 +313,9 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
               </li>
             ))}
           </ol>
-          <h3 className="bp-label bp-edu-title"># {t.experience.educationTitle.toLowerCase()}</h3>
+          <h3 className="bp-label bp-edu-title">
+            # {t.experience.educationTitle.toLowerCase()}
+          </h3>
           <ul className="bp-edu">
             {t.experience.education.map((e) => (
               <li key={e.title}>
@@ -234,8 +328,17 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
           </ul>
         </section>
 
-        <section id="stack" className="bp-wrap bp-section" aria-labelledby="stack-h">
-          <Heading path="stack" kicker={t.stack.kicker} id="stack-h" title={t.stack.title} />
+        <section
+          id="stack"
+          className="bp-wrap bp-section"
+          aria-labelledby="stack-h"
+        >
+          <Heading
+            path="stack"
+            kicker={t.stack.kicker}
+            id="stack-h"
+            title={t.stack.title}
+          />
           <p className="bp-sub">{t.stack.subtitle}</p>
           <div className="bp-panel">
             <p className="bp-panel-title">
@@ -248,10 +351,12 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
                     <span className="bp-key">{g.title}</span>:
                   </h3>
                   <p>
-                    <span className="bp-key2">{t.stack.coreLabel}</span>: <span className="bp-core">{g.core.join(", ")}</span>
+                    <span className="bp-key2">{t.stack.coreLabel}</span>:{" "}
+                    <span className="bp-core">{g.core.join(", ")}</span>
                   </p>
                   <p>
-                    <span className="bp-key2">{t.stack.alsoLabel}</span>: <span className="bp-also">{g.also.join(", ")}</span>
+                    <span className="bp-key2">{t.stack.alsoLabel}</span>:{" "}
+                    <span className="bp-also">{g.also.join(", ")}</span>
                   </p>
                 </div>
               ))}
@@ -259,16 +364,60 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
           </div>
         </section>
 
-        <section id="contact" className="bp-wrap bp-section" aria-labelledby="contact-h">
-          <Heading path="contact" kicker={t.contact.kicker} id="contact-h" title={t.contact.title} />
+        <section
+          id="contact"
+          className="bp-wrap bp-section"
+          aria-labelledby="contact-h"
+        >
+          <Heading
+            path="contact"
+            kicker={t.contact.kicker}
+            id="contact-h"
+            title={t.contact.title}
+          />
           <p className="bp-sub">{t.contact.subtitle}</p>
           <ul className="bp-term">
-            <Cmd cmd={c.contactCmd} label={t.contact.channels.email} href={`mailto:${profile.email}`} value={profile.email} />
-            <Cmd cmd="open" label={t.contact.channels.linkedin} href={profile.linkedinUrl} value={profile.linkedinHandle} external />
-            <Cmd cmd="open" label={t.contact.channels.github} href={profile.githubUrl} value={profile.githubHandle} external />
-            <Cmd cmd="open" label={t.contact.channels.whatsapp} href={profile.whatsappUrl} value={profile.phoneDisplay} external />
-            <Cmd cmd={c.cvCmd} label="PDF" href={profile.cvPdf.pt} value="jonas-oliveira-cv-pt.pdf" download />
-            <Cmd cmd={c.cvCmd} label="PDF" href={profile.cvPdf.en} value="jonas-oliveira-resume-en.pdf" download />
+            <Cmd
+              cmd={c.contactCmd}
+              label={t.contact.channels.email}
+              href={`mailto:${profile.email}`}
+              value={profile.email}
+            />
+            <Cmd
+              cmd="open"
+              label={t.contact.channels.linkedin}
+              href={profile.linkedinUrl}
+              value={profile.linkedinHandle}
+              external
+            />
+            <Cmd
+              cmd="open"
+              label={t.contact.channels.github}
+              href={profile.githubUrl}
+              value={profile.githubHandle}
+              external
+            />
+            <Cmd
+              cmd="open"
+              label={t.contact.channels.whatsapp}
+              href={profile.whatsappUrl}
+              value={profile.phoneDisplay}
+              external
+            />
+            <Cmd
+              cmd={c.cvCmd}
+              label="PDF"
+              href={profile.cvPdf.pt}
+              value="jonas-oliveira-cv-pt.pdf"
+              download
+            />
+            <Cmd
+              cmd={c.cvCmd}
+              label="PDF"
+              href={profile.cvPdf.en}
+              value="jonas-oliveira-resume-en.pdf"
+              download
+            />
           </ul>
         </section>
       </main>
@@ -284,7 +433,17 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/v/b
   );
 }
 
-function Heading({ path, kicker, id, title }: { path: string; kicker: string; id: string; title: string }) {
+function Heading({
+  path,
+  kicker,
+  id,
+  title,
+}: {
+  path: string;
+  kicker: string;
+  id: string;
+  title: string;
+}) {
   return (
     <div className="bp-heading">
       <p className="bp-path">

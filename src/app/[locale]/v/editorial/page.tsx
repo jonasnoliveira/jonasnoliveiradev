@@ -9,12 +9,33 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { profile } from "@/lib/site";
 import "./editorial.css";
 
-const serif = Fraunces({ subsets: ["latin"], variable: "--ed-serif", axes: ["opsz"], display: "swap" });
-const sans = Instrument_Sans({ subsets: ["latin"], variable: "--ed-sans", display: "swap" });
+const serif = Fraunces({
+  subsets: ["latin"],
+  variable: "--ed-serif",
+  axes: ["opsz"],
+  display: "swap",
+});
+const sans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--ed-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-type Copy = Record<"folio" | "since" | "contents" | "writeEmail" | "cvPt" | "cvEn" | "note" | "chapter" | "period" | "colophon", string>;
+type Copy = Record<
+  | "folio"
+  | "since"
+  | "contents"
+  | "writeEmail"
+  | "cvPt"
+  | "cvEn"
+  | "note"
+  | "chapter"
+  | "period"
+  | "colophon",
+  string
+>;
 
 const copy: Record<Locale, Copy> = {
   pt: {
@@ -54,7 +75,9 @@ function Headline({ text }: { text: string }) {
   );
 }
 
-export default async function EditorialPage({ params }: PageProps<"/[locale]/v/editorial">) {
+export default async function EditorialPage({
+  params,
+}: PageProps<"/[locale]/v/editorial">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
@@ -107,7 +130,9 @@ export default async function EditorialPage({ params }: PageProps<"/[locale]/v/e
                     <a href={`#${id}`}>
                       <span>{label}</span>
                       <span className="ed-leader" aria-hidden="true" />
-                      <span className="ed-num">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="ed-num">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                     </a>
                   </li>
                 ))}
@@ -121,7 +146,11 @@ export default async function EditorialPage({ params }: PageProps<"/[locale]/v/e
             <a href={profile.cvPdf[locale]} download>
               {t.hero.downloadCv}
             </a>
-            <a href={profile.linkedinUrl} rel="noopener noreferrer" target="_blank">
+            <a
+              href={profile.linkedinUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
               LinkedIn
             </a>
           </p>
@@ -142,8 +171,17 @@ export default async function EditorialPage({ params }: PageProps<"/[locale]/v/e
           </dl>
         </section>
 
-        <section id="about" className="ed-wrap ed-section" aria-labelledby="about-h">
-          <SectionHead num="01" kicker={t.about.kicker} id="about-h" title={t.about.title} />
+        <section
+          id="about"
+          className="ed-wrap ed-section"
+          aria-labelledby="about-h"
+        >
+          <SectionHead
+            num="01"
+            kicker={t.about.kicker}
+            id="about-h"
+            title={t.about.title}
+          />
           <div className="ed-about">
             <div className="ed-columns">
               {t.about.paragraphs.map((p) => (
@@ -161,15 +199,28 @@ export default async function EditorialPage({ params }: PageProps<"/[locale]/v/e
           </div>
         </section>
 
-        <section id="cases" className="ed-wrap ed-section" aria-labelledby="cases-h">
-          <SectionHead num="02" kicker={t.projects.kicker} id="cases-h" title={t.projects.title} />
+        <section
+          id="cases"
+          className="ed-wrap ed-section"
+          aria-labelledby="cases-h"
+        >
+          <SectionHead
+            num="02"
+            kicker={t.projects.kicker}
+            id="cases-h"
+            title={t.projects.title}
+          />
           <p className="ed-standfirst">{t.projects.subtitle}</p>
           <p className="ed-note">
             <span className="ed-label">{c.note}</span> {t.projects.privateNote}
           </p>
 
           {t.projects.items.map((p, i) => (
-            <article key={p.id} className="ed-case" aria-labelledby={`case-${p.id}`}>
+            <article
+              key={p.id}
+              className="ed-case"
+              aria-labelledby={`case-${p.id}`}
+            >
               <header className="ed-case-head">
                 <span className="ed-case-num" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
@@ -203,14 +254,24 @@ export default async function EditorialPage({ params }: PageProps<"/[locale]/v/e
                 </div>
               </div>
               <p className="ed-stack">
-                <span className="ed-label">{t.projects.labels.stack}</span> {p.stack.join(", ")}
+                <span className="ed-label">{t.projects.labels.stack}</span>{" "}
+                {p.stack.join(", ")}
               </p>
             </article>
           ))}
         </section>
 
-        <section id="trajectory" className="ed-wrap ed-section" aria-labelledby="trajectory-h">
-          <SectionHead num="03" kicker={t.experience.kicker} id="trajectory-h" title={t.experience.title} />
+        <section
+          id="trajectory"
+          className="ed-wrap ed-section"
+          aria-labelledby="trajectory-h"
+        >
+          <SectionHead
+            num="03"
+            kicker={t.experience.kicker}
+            id="trajectory-h"
+            title={t.experience.title}
+          />
           <ol className="ed-jobs">
             {t.experience.jobs.map((j) => (
               <li key={j.company}>
@@ -235,7 +296,9 @@ export default async function EditorialPage({ params }: PageProps<"/[locale]/v/e
               </li>
             ))}
           </ol>
-          <h3 className="ed-label ed-edu-title">{t.experience.educationTitle}</h3>
+          <h3 className="ed-label ed-edu-title">
+            {t.experience.educationTitle}
+          </h3>
           <ul className="ed-edu">
             {t.experience.education.map((e) => (
               <li key={e.title}>
@@ -249,10 +312,20 @@ export default async function EditorialPage({ params }: PageProps<"/[locale]/v/e
           </ul>
         </section>
 
-        <section id="index" className="ed-wrap ed-section" aria-labelledby="index-h">
-          <SectionHead num="04" kicker={t.stack.kicker} id="index-h" title={t.stack.title} />
+        <section
+          id="index"
+          className="ed-wrap ed-section"
+          aria-labelledby="index-h"
+        >
+          <SectionHead
+            num="04"
+            kicker={t.stack.kicker}
+            id="index-h"
+            title={t.stack.title}
+          />
           <p className="ed-standfirst">
-            {t.stack.subtitle} <strong>{t.stack.coreLabel}</strong> · {t.stack.alsoLabel}
+            {t.stack.subtitle} <strong>{t.stack.coreLabel}</strong> ·{" "}
+            {t.stack.alsoLabel}
           </p>
           <div className="ed-index">
             {t.stack.groups.map((g) => (
@@ -271,23 +344,62 @@ export default async function EditorialPage({ params }: PageProps<"/[locale]/v/e
           </div>
         </section>
 
-        <section id="contact" className="ed-wrap ed-section ed-contact" aria-labelledby="contact-h">
-          <SectionHead num="05" kicker={t.contact.kicker} id="contact-h" title={t.contact.title} />
+        <section
+          id="contact"
+          className="ed-wrap ed-section ed-contact"
+          aria-labelledby="contact-h"
+        >
+          <SectionHead
+            num="05"
+            kicker={t.contact.kicker}
+            id="contact-h"
+            title={t.contact.title}
+          />
           <p className="ed-standfirst">{t.contact.subtitle}</p>
           <ul className="ed-channels">
-            <Channel label={t.contact.channels.email} href={`mailto:${profile.email}`} value={profile.email} />
-            <Channel label={t.contact.channels.linkedin} href={profile.linkedinUrl} value={profile.linkedinHandle} external />
-            <Channel label={t.contact.channels.github} href={profile.githubUrl} value={profile.githubHandle} external />
-            <Channel label={t.contact.channels.whatsapp} href={profile.whatsappUrl} value={profile.phoneDisplay} external />
-            <Channel label="PDF" href={profile.cvPdf.pt} value={c.cvPt} download />
-            <Channel label="PDF" href={profile.cvPdf.en} value={c.cvEn} download />
+            <Channel
+              label={t.contact.channels.email}
+              href={`mailto:${profile.email}`}
+              value={profile.email}
+            />
+            <Channel
+              label={t.contact.channels.linkedin}
+              href={profile.linkedinUrl}
+              value={profile.linkedinHandle}
+              external
+            />
+            <Channel
+              label={t.contact.channels.github}
+              href={profile.githubUrl}
+              value={profile.githubHandle}
+              external
+            />
+            <Channel
+              label={t.contact.channels.whatsapp}
+              href={profile.whatsappUrl}
+              value={profile.phoneDisplay}
+              external
+            />
+            <Channel
+              label="PDF"
+              href={profile.cvPdf.pt}
+              value={c.cvPt}
+              download
+            />
+            <Channel
+              label="PDF"
+              href={profile.cvPdf.en}
+              value={c.cvEn}
+              download
+            />
           </ul>
         </section>
       </main>
 
       <footer className="ed-wrap ed-footer">
         <p>
-          <span className="ed-label">{c.colophon}</span> © {new Date().getFullYear()} {profile.name}. {t.footer.builtWith}
+          <span className="ed-label">{c.colophon}</span> ©{" "}
+          {new Date().getFullYear()} {profile.name}. {t.footer.builtWith}
         </p>
       </footer>
 
@@ -296,7 +408,17 @@ export default async function EditorialPage({ params }: PageProps<"/[locale]/v/e
   );
 }
 
-function SectionHead({ num, kicker, id, title }: { num: string; kicker: string; id: string; title: string }) {
+function SectionHead({
+  num,
+  kicker,
+  id,
+  title,
+}: {
+  num: string;
+  kicker: string;
+  id: string;
+  title: string;
+}) {
   return (
     <div className="ed-head">
       <p className="ed-label">
